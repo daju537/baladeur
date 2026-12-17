@@ -5,50 +5,109 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Mon Baladeur</title>
+    <title>Spidey Baladeur</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: #e0f2fe; color: #0f172a; padding-bottom: 175px; user-select: none; }
+        body {
+            background-color: #0b192c;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.25) 0%, transparent 65%),
+                repeating-radial-gradient(circle at 50% 0%, transparent 0, transparent 38px, rgba(255, 255, 255, 0.07) 39px, rgba(255, 255, 255, 0.07) 40px),
+                repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg 14deg, rgba(255, 255, 255, 0.07) 14.5deg 15deg);
+            background-attachment: fixed;
+            color: #ffffff;
+            padding-bottom: 185px;
+            user-select: none;
+            min-height: 100vh;
+        }
         #login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 25px; }
-        #login-screen h1 { font-size: 2.5rem; margin-bottom: 15px; color: #0369a1; }
-        #login-screen p { margin-bottom: 30px; color: #334155; font-size: 1.1rem; max-width: 400px; }
-        .btn-spotify { background-color: #1DB954; color: white; border: none; padding: 22px 42px; font-size: 1.3rem; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4); }
-        .btn-spotify:active { transform: scale(0.95); }
+        #login-screen h1 { font-size: 2.6rem; margin-bottom: 15px; color: #ffffff; text-shadow: 0 4px 15px rgba(225, 29, 72, 0.8); }
+        #login-screen p { margin-bottom: 30px; color: #cbd5e1; font-size: 1.1rem; max-width: 400px; }
+        .btn-spidey-login {
+            background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+            color: white; border: 3px solid #ffffff; padding: 22px 42px;
+            font-size: 1.3rem; font-weight: 900; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.6);
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-spidey-login:active { transform: scale(0.95); }
         #app-screen { display: none; padding: 15px; }
-        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 10px; }
-        #view-title { font-size: 1.8rem; font-weight: 900; color: #0369a1; flex: 1; text-align: center; }
-        #logout-btn { background: #cbd5e1; color: #475569; border: none; padding: 10px 14px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 10px; }
+        #view-title {
+            font-size: 1.8rem; font-weight: 900; color: #ffffff; flex: 1; text-align: center;
+            text-shadow: 0 3px 10px rgba(225, 29, 72, 0.9); letter-spacing: 0.5px;
+        }
+        #logout-btn {
+            background: rgba(15, 23, 42, 0.8); color: #94a3b8; border: 2px solid #334155;
+            padding: 10px 14px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer;
+        }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
-        .card { background: white; border-radius: 26px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transition: transform 0.12s; cursor: pointer; border: 6px solid transparent; }
+        .card {
+            background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
+            border-radius: 26px; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.12s, border-color 0.2s; cursor: pointer;
+            border: 4px solid #2563eb;
+        }
         .card:active { transform: scale(0.93); }
-        .card.active-playlist { border-color: #1DB954; background-color: #dcfce7; }
-        .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #bae6fd; }
-        .card-title { padding: 15px 10px; font-weight: 800; font-size: 1.15rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        #player-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 15px 20px 22px 20px; box-shadow: 0 -6px 25px rgba(0,0,0,0.14); border-top-left-radius: 32px; border-top-right-radius: 32px; flex-direction: column; gap: 14px; z-index: 100; }
+        .card.active-playlist {
+            border: 5px solid #e11d48;
+            background: linear-gradient(180deg, #be123c 0%, #881337 100%);
+            box-shadow: 0 0 25px rgba(225, 29, 72, 0.85);
+        }
+        .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #1e293b; }
+        .card-title {
+            padding: 14px 10px; font-weight: 800; font-size: 1.15rem; color: #ffffff;
+            text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+        #player-bar {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(180deg, #0f172a 0%, #060d18 100%);
+            border-top: 4px solid #e11d48;
+            padding: 15px 20px 22px 20px;
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.75);
+            border-top-left-radius: 32px; border-top-right-radius: 32px;
+            flex-direction: column; gap: 14px; z-index: 100;
+        }
         #track-info { display: flex; align-items: center; gap: 12px; justify-content: center; }
-        #current-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #e2e8f0; }
-        #current-title { font-size: 1.15rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72vw; color: #1e293b; }
+        #current-img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; border: 2px solid #3b82f6; background: #1e293b; }
+        #current-title { font-size: 1.15rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72vw; color: #ffffff; }
         .controls { display: flex; align-items: center; justify-content: space-around; width: 100%; max-width: 420px; margin: 0 auto; }
-        .ctrl-btn { border: none; border-radius: 50%; color: white; font-size: 1.9rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .ctrl-btn {
+            border-radius: 50%; color: white; font-size: 1.9rem;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
         .ctrl-btn:active { transform: scale(0.9); }
-        #prev-btn, #next-btn { width: 68px; height: 68px; background-color: #38bdf8; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35); }
-        #play-pause-btn { width: 84px; height: 84px; background-color: #1DB954; font-size: 2.3rem; box-shadow: 0 6px 18px rgba(29, 185, 84, 0.45); }
-        #status-msg { text-align: center; color: #dc2626; font-weight: bold; margin-bottom: 12px; font-size: 0.95rem; padding: 0 10px; }
-        #debug-uri { margin-top: 20px; font-size: 0.75rem; color: #64748b; word-break: break-all; max-width: 90vw; }
+        #prev-btn, #next-btn {
+            width: 70px; height: 70px;
+            background: radial-gradient(circle at 30% 30%, #2563eb, #1e3a8a);
+            border: 3px solid #60a5fa;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
+        }
+        #play-pause-btn {
+            width: 88px; height: 88px;
+            background: radial-gradient(circle at 30% 30%, #f43f5e, #be123c);
+            border: 4px solid #ffffff;
+            font-size: 2.3rem;
+            box-shadow: 0 0 25px rgba(225, 29, 72, 0.75);
+        }
+        #status-msg { text-align: center; color: #fda4af; font-weight: bold; margin-bottom: 12px; font-size: 0.95rem; padding: 0 10px; }
+        #debug-uri { margin-top: 20px; font-size: 0.75rem; color: #94a3b8; word-break: break-all; max-width: 90vw; }
     </style>
 </head>
 <body>
     <div id="login-screen">
-        <h1>🎧 Mon Baladeur</h1>
-        <p>Espace Parent : connectez le compte Spotify Premium pour charger les playlists de votre enfant.</p>
-        <button class="btn-spotify" onclick="loginWithSpotify()">Connecter Spotify</button>
+        <h1>🕷️ Spidey Baladeur</h1>
+        <p>Espace Parent : connectez le compte Spotify de votre fils pour afficher toutes ses playlists.</p>
+        <button class="btn-spidey-login" onclick="loginWithSpotify()">Connecter Spotify</button>
         <div id="debug-uri"></div>
     </div>
     <div id="app-screen">
         <div id="status-msg"></div>
         <div class="top-bar">
             <div style="width: 45px;"></div>
-            <div id="view-title">Mes Musiques</div>
+            <div id="view-title">🕷️ Mes Musiques</div>
             <button id="logout-btn" onclick="parentLogout()">🔒</button>
         </div>
         <div class="grid" id="main-grid"></div>
@@ -56,7 +115,7 @@
     <div id="player-bar">
         <div id="track-info">
             <img id="current-img" src="" alt="">
-            <div id="current-title">Choisis une image !</div>
+            <div id="current-title">Choisis une toile !</div>
         </div>
         <div class="controls">
             <button class="ctrl-btn" id="prev-btn" onclick="skipTrack('previous')">⏮️</button>
@@ -66,9 +125,9 @@
     </div>
     <script>
         const CLIENT_ID = '788bef50c63244f88c31dbcd5a409293';
-        const PLAYLIST_KEYWORD = 'Enfant'; 
+        const PLAYLIST_KEYWORD = ''; 
         const REDIRECT_URI = window.location.origin + window.location.pathname;
-        document.getElementById('debug-uri').textContent = "Adresse à autoriser dans Spotify : " + REDIRECT_URI;
+        document.getElementById('debug-uri').textContent = "Adresse autorisée : " + REDIRECT_URI;
 
         const P = 'https:' + '//';
         const AUTH_URL = P + 'accounts.spotify' + '.com';
@@ -153,7 +212,7 @@
             loadPlaylists();
         }
         function initWebPlayer() {
-            player = new Spotify.Player({ name: 'Baladeur Enfant', getOAuthToken: cb => { cb(accessToken); }, volume: 0.85 });
+            player = new Spotify.Player({ name: 'Spidey Baladeur', getOAuthToken: cb => { cb(accessToken); }, volume: 0.85 });
             player.addListener('ready', ({ device_id }) => { deviceId = device_id; showError(""); });
             player.addListener('player_state_changed', state => {
                 if (!state) return;
@@ -170,17 +229,17 @@
         }
         async function loadPlaylists() {
             const res = await spotifyFetch('/me/playlists?limit=50');
-            if (!res.ok) { showError("Erreur " + res.status + " : vérifiez votre e-mail dans Spotify Developer."); return; }
+            if (!res.ok) { showError("Erreur " + res.status + " : ajoutez l'e-mail de votre fils dans Spotify Developer (User Management)."); return; }
             const data = await res.json();
             const grid = document.getElementById('main-grid');
             grid.innerHTML = '';
             const filtered = data.items.filter(pl => !PLAYLIST_KEYWORD || pl.name.toLowerCase().includes(PLAYLIST_KEYWORD.toLowerCase()));
-            if (filtered.length === 0) { showError(`Aucune playlist trouvée avec le mot "${PLAYLIST_KEYWORD}".`); return; }
+            if (filtered.length === 0) { showError("Aucune playlist trouvée sur ce compte Spotify."); return; }
             filtered.forEach(pl => {
                 const card = document.createElement('div');
                 card.className = 'card';
                 const imgUrl = (pl.images && pl.images.length > 0) ? pl.images[0].url : '';
-                const cleanName = pl.name.replace(new RegExp(PLAYLIST_KEYWORD, 'gi'), '').trim() || pl.name;
+                const cleanName = pl.name;
                 card.innerHTML = `<img src="${imgUrl}" alt="${cleanName}"><div class="card-title">${cleanName}</div>`;
                 card.onclick = () => playPlaylist(pl.uri, cleanName, imgUrl, card);
                 grid.appendChild(card);
