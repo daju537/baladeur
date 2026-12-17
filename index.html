@@ -6,89 +6,95 @@ html
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Baladeur</title>
+    <title>Mon Baladeur</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: #e0f2fe; color: #0f172a; padding-bottom: 160px; user-select: none; }
+        body { background-color: #e0f2fe; color: #0f172a; padding-bottom: 175px; user-select: none; }
 
+        /* Écran de connexion */
         #login-screen {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             height: 100vh; text-align: center; padding: 25px;
         }
-        #login-screen h1 { font-size: 2.2rem; margin-bottom: 15px; }
-        #login-screen p { margin-bottom: 30px; color: #334155; font-size: 1.1rem; }
+        #login-screen h1 { font-size: 2.5rem; margin-bottom: 15px; color: #0369a1; }
+        #login-screen p { margin-bottom: 30px; color: #334155; font-size: 1.1rem; max-width: 400px; }
         .btn-spotify {
-            background-color: #1DB954; color: white; border: none; padding: 20px 40px;
+            background-color: #1DB954; color: white; border: none; padding: 22px 42px;
             font-size: 1.3rem; font-weight: bold; border-radius: 50px; cursor: pointer;
             box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
         }
+        .btn-spotify:active { transform: scale(0.95); }
 
+        /* Écran principal enfant */
         #app-screen { display: none; padding: 15px; }
         .top-bar {
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 20px; gap: 10px;
         }
-        #back-btn {
-            display: none; background-color: #f59e0b; color: white; border: none;
-            padding: 15px 25px; border-radius: 20px; font-size: 1.2rem; font-weight: bold;
-            cursor: pointer; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        #view-title { font-size: 1.8rem; font-weight: 900; color: #0369a1; flex: 1; text-align: center; }
+        #logout-btn {
+            background: #cbd5e1; color: #475569; border: none; padding: 10px 14px;
+            border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer;
         }
-        #view-title { font-size: 1.6rem; font-weight: 800; color: #0369a1; flex: 1; text-align: center; }
 
+        /* Grille des grosses pochettes de playlists */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
             gap: 18px;
         }
         .card {
-            background: white; border-radius: 24px; overflow: hidden;
-            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
-            transition: transform 0.1s; cursor: pointer;
-            border: 5px solid transparent;
+            background: white; border-radius: 26px; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.12s; cursor: pointer;
+            border: 6px solid transparent;
         }
-        .card:active { transform: scale(0.94); }
-        .card.playing { border-color: #1DB954; background-color: #dcfce7; }
-        .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+        .card:active { transform: scale(0.93); }
+        .card.active-playlist { border-color: #1DB954; background-color: #dcfce7; }
+        .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #bae6fd; }
         .card-title {
-            padding: 14px 10px; font-weight: 800; font-size: 1.1rem;
+            padding: 15px 10px; font-weight: 800; font-size: 1.15rem;
             text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
+        /* Lecteur géant en bas d'écran */
         #player-bar {
             display: none; position: fixed; bottom: 0; left: 0; right: 0;
-            background: white; padding: 15px 20px;
-            box-shadow: 0 -6px 25px rgba(0,0,0,0.12);
-            border-top-left-radius: 30px; border-top-right-radius: 30px;
-            flex-direction: column; gap: 12px; z-index: 100;
+            background: white; padding: 15px 20px 22px 20px;
+            box-shadow: 0 -6px 25px rgba(0,0,0,0.14);
+            border-top-left-radius: 32px; border-top-right-radius: 32px;
+            flex-direction: column; gap: 14px; z-index: 100;
         }
         #track-info { display: flex; align-items: center; gap: 12px; justify-content: center; }
-        #current-img { width: 45px; height: 45px; border-radius: 10px; object-fit: cover; }
-        #current-title { font-size: 1.1rem; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 75vw; }
+        #current-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #e2e8f0; }
+        #current-title { font-size: 1.15rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72vw; color: #1e293b; }
         
-        .controls { display: flex; align-items: center; justify-content: space-around; width: 100%; }
+        .controls { display: flex; align-items: center; justify-content: space-around; width: 100%; max-width: 420px; margin: 0 auto; }
         .ctrl-btn {
-            border: none; border-radius: 50%; color: white; font-size: 1.8rem;
+            border: none; border-radius: 50%; color: white; font-size: 1.9rem;
             display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
         .ctrl-btn:active { transform: scale(0.9); }
-        #prev-btn, #next-btn { width: 65px; height: 65px; background-color: #38bdf8; }
-        #play-pause-btn { width: 80px; height: 80px; background-color: #1DB954; font-size: 2.2rem; box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4); }
-        #status-msg { text-align: center; color: #dc2626; font-weight: bold; margin-bottom: 10px; }
+        #prev-btn, #next-btn { width: 68px; height: 68px; background-color: #38bdf8; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35); }
+        #play-pause-btn { width: 84px; height: 84px; background-color: #1DB954; font-size: 2.3rem; box-shadow: 0 6px 18px rgba(29, 185, 84, 0.45); }
+        
+        #status-msg { text-align: center; color: #dc2626; font-weight: bold; margin-bottom: 12px; font-size: 0.95rem; }
     </style>
 </head>
 <body>
 
     <div id="login-screen">
-        <h1>🎧 Baladeur</h1>
-        <p>Connectez votre compte Spotify Premium pour afficher les playlists de votre enfant.</p>
+        <h1>🎧 Mon Baladeur</h1>
+        <p>Espace Parent : connectez le compte Spotify Premium pour charger les playlists de votre enfant.</p>
         <button class="btn-spotify" onclick="loginWithSpotify()">Connecter Spotify</button>
     </div>
 
     <div id="app-screen">
         <div id="status-msg"></div>
         <div class="top-bar">
-            <button id="back-btn" onclick="showPlaylists()">⬅️ Playlists</button>
-            <div id="view-title">Mes Playlists</div>
+            <div style="width: 50px;"></div>
+            <div id="view-title">Mes Musiques</div>
+            <button id="logout-btn" onclick="parentLogout()">🔒</button>
         </div>
         <div class="grid" id="main-grid"></div>
     </div>
@@ -96,42 +102,47 @@ html
     <div id="player-bar">
         <div id="track-info">
             <img id="current-img" src="" alt="">
-            <div id="current-title">Titre</div>
+            <div id="current-title">Choisis une image !</div>
         </div>
         <div class="controls">
-            <button class="ctrl-btn" id="prev-btn" onclick="playAdjacent(-1)">⏮️</button>
+            <button class="ctrl-btn" id="prev-btn" onclick="skipTrack('previous')">⏮️</button>
             <button class="ctrl-btn" id="play-pause-btn" onclick="togglePlay()">▶️</button>
-            <button class="ctrl-btn" id="next-btn" onclick="playAdjacent(1)">⏭️</button>
+            <button class="ctrl-btn" id="next-btn" onclick="skipTrack('next')">⏭️</button>
         </div>
     </div>
 
     <script>
         // =========================================================================
-        // CONFIGURATION : COLLEZ VOTRE CLIENT ID ENTRE LES GUILLEMETS CI-DESSOUS
+        // CONFIGURATION
         // =========================================================================
         const CLIENT_ID = '788bef50c63244f88c31dbcd5a409293';
         
-        // Mot-clé dans le titre des playlists (laissez '' pour toutes les afficher)
+        // Seules les playlists contenant ce mot s'afficheront (laissez '' pour toutes)
         const PLAYLIST_KEYWORD = 'Enfant'; 
         
         const REDIRECT_URI = window.location.origin + window.location.pathname;
         // =========================================================================
 
-        const proto = 'https:' + '//';
-        const sdkScript = document.createElement('script');
-        sdkScript.src = proto + 'sdk.scdn' + '.co/spotify-player.js';
-        document.head.appendChild(sdkScript);
-
-        const AUTH_URL = proto + 'accounts.spotify' + '.com';
-        const API_URL = proto + 'api.spotify' + '.com/v1';
+        const AUTH_URL = 'https://spotify.com';
+        const API_URL = 'https://spotify.com';
 
         let accessToken = null;
         let deviceId = null;
         let player = null;
         let isPlaying = false;
-        let currentTracks = [];
-        let currentTrackIndex = -1;
+        let activePlaylistUri = null;
 
+        // Chargement du lecteur Spotify officiel
+        window.onSpotifyWebPlaybackSDKReady = () => {
+            if (!accessToken) return;
+            initWebPlayer();
+        };
+
+        const sdkScript = document.createElement('script');
+        sdkScript.src = 'https://scdn.co';
+        document.head.appendChild(sdkScript);
+
+        // Sécurité PKCE pour connexion sans serveur
         async function generateCodeChallenge(verifier) {
             const data = new TextEncoder().encode(verifier);
             const digest = await window.crypto.subtle.digest('SHA-256', data);
@@ -148,7 +159,6 @@ html
             const verifier = generateRandomString(128);
             const challenge = await generateCodeChallenge(verifier);
             localStorage.setItem('code_verifier', verifier);
-
             const scope = 'streaming user-read-email user-read-private playlist-read-private playlist-read-collaborative user-modify-playback-state user-read-playback-state';
             const params = new URLSearchParams({
                 response_type: 'code',
@@ -161,7 +171,7 @@ html
             window.location = AUTH_URL + '/authorize?' + params;
         }
 
-        async function handleRedirect() {
+        async function handleAuth() {
             const code = new URLSearchParams(window.location.search).get('code');
             if (code) {
                 const verifier = localStorage.getItem('code_verifier');
@@ -180,11 +190,13 @@ html
                 if (data.access_token) {
                     saveTokens(data);
                     window.history.replaceState({}, document.title, window.location.pathname);
-                    initApp();
+                    startApp();
+                } else {
+                    showError("Erreur de connexion Spotify. Vérifiez l'adresse Redirect URI.");
                 }
             } else if (localStorage.getItem('spotify_token')) {
                 accessToken = localStorage.getItem('spotify_token');
-                initApp();
+                startApp();
             }
         }
 
@@ -197,21 +209,3 @@ html
         async function refreshAccessToken() {
             const refreshToken = localStorage.getItem('spotify_refresh');
             if (!refreshToken) return false;
-            const res = await fetch(AUTH_URL + '/api/token', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({
-                    grant_type: 'refresh_token',
-                    refresh_token: refreshToken,
-                    client_id: CLIENT_ID
-                })
-            });
-            const data = await res.json();
-            if (data.access_token) {
-                saveTokens(data);
-                return true;
-            }
-            return false;
-        }
-
-        async function spotifyFetch(endpoint, options = {}) {
