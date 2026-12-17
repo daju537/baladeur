@@ -140,52 +140,89 @@
         sdkScript.src = P + 'sdk.scdn' + '.co/spotify-player.js';
         document.head.appendChild(sdkScript);
 
-        function loginWithSpotify() {
+        async function generateCodeChallenge(verifier) {
+            const data = new TextEncoder().encode(verifier);
+            const digest = await window.crypto.subtle.digest('SHA-256', data);
+            return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function generateRandomString(len) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            return Array.from({length: len}, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+        }
+
+        async function loginWithSpotify() {
+            const verifier = generateRandomString(64);
+            const challenge = await generateCodeChallenge(verifier);
             const scope = 'streaming user-read-email user-read-private playlist-read-private playlist-read-collaborative user-modify-playback-state user-read-playback-state';
             const params = new URLSearchParams({
-                response_type: 'token',
+                response_type: 'code',
                 client_id: CLIENT_ID,
                 scope: scope,
                 redirect_uri: REDIRECT_URI,
+                code_challenge_method: 'S256',
+                code_challenge: challenge,
+                state: verifier,
                 show_dialog: 'true'
             });
             window.location.href = AUTH_URL + '/authorize?' + params.toString();
         }
-
-        function handleAuth() {
-            const hash = window.location.hash.substring(1);
-            const params = new URLSearchParams(hash);
-            const token = params.get('access_token');
-            const error = new URLSearchParams(window.location.search).get('error');
-
-            if (error) {
-                alert("Spotify a refusé : " + error);
-                return;
-            }
-
-            if (token) {
-                accessToken = token;
-                localStorage.setItem('spotify_token', token);
-                window.history.replaceState({}, document.title, window.location.pathname);
-                startApp();
+        async function handleAuth() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const code = urlParams.get('code');
+            const verifier = urlParams.get('state');
+            if (urlParams.get('error')) { alert("Spotify a refusé : " + urlParams.get('error')); return; }
+            if (code && verifier) {
+                const res = await fetch(AUTH_URL + '/api/token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        grant_type: 'authorization_code',
+                        code: code,
+                        redirect_uri: REDIRECT_URI,
+                        client_id: CLIENT_ID,
+                        code_verifier: verifier
+                    })
+                });
+                const data = await res.json();
+                if (data.access_token) {
+                    saveTokens(data);
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    startApp();
+                } else {
+                    alert("Erreur Token : " + (data.error_description || JSON.stringify(data)));
+                }
             } else if (localStorage.getItem('spotify_token')) {
                 accessToken = localStorage.getItem('spotify_token');
                 startApp();
             }
         }
 
-        async function spotifyFetch(endpoint, options = {}) {
-            const res = await fetch(API_URL + endpoint, {
-                ...options,
-                headers: {
-                    'Authorization': 'Bearer ' + accessToken,
-                    'Content-Type': 'application/json',
-                    ...(options.headers || {})
-                }
+        function saveTokens(data) {
+            accessToken = data.access_token;
+            localStorage.setItem('spotify_token', data.access_token);
+            if (data.refresh_token) localStorage.setItem('spotify_refresh', data.refresh_token);
+        }
+
+        async function refreshAccessToken() {
+            const refreshToken = localStorage.getItem('spotify_refresh');
+            if (!refreshToken) return false;
+            const res = await fetch(AUTH_URL + '/api/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refreshToken, client_id: CLIENT_ID })
             });
+            const data = await res.json();
+            if (data.access_token) { saveTokens(data); return true; }
+            return false;
+        }
+
+        async function spotifyFetch(endpoint, options = {}) {
+            let res = await fetch(API_URL + endpoint, { ...options, headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json', ...(options.headers || {}) } });
             if (res.status === 401) {
-                localStorage.removeItem('spotify_token');
-                location.reload();
+                if (await refreshAccessToken()) {
+                    res = await fetch(API_URL + endpoint, { ...options, headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': 'application/json', ...(options.headers || {}) } });
+                } else { localStorage.clear(); location.reload(); }
             }
             return res;
         }
@@ -271,3 +308,4 @@
     </script>
 </body>
 </html>
+
