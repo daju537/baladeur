@@ -267,14 +267,13 @@
             document.getElementById('playlist-header-name').textContent = playlistName;
             const area = document.getElementById('content-area');
             area.innerHTML = '<div class="track-list" id="track-list"></div>';
-                        const res = await spotifyFetch(`/playlists/${playlistId}/items?limit=50`);
+            const res = await spotifyFetch(`/playlists/${playlistId}/items?limit=50`);
             if (!res.ok) { showError("Impossible d'ouvrir la playlist (Erreur " + res.status + ")."); return; }
             const data = await res.json();
             const list = document.getElementById('track-list');
             data.items.forEach(item => {
                 const track = item.item || item.track;
                 if (!track || !track.uri) return;
-
                 const row = document.createElement('div');
                 row.className = 'track-item' + (track.uri === currentPlayingUri ? ' playing' : '');
                 row.dataset.uri = track.uri;
