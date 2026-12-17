@@ -14,118 +14,51 @@
                 radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.25) 0%, transparent 65%),
                 repeating-radial-gradient(circle at 50% 0%, transparent 0, transparent 38px, rgba(255, 255, 255, 0.07) 39px, rgba(255, 255, 255, 0.07) 40px),
                 repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg 14deg, rgba(255, 255, 255, 0.07) 14.5deg 15deg);
-            background-attachment: fixed;
-            color: #ffffff;
-            padding-bottom: 215px;
-            user-select: none;
-            min-height: 100vh;
+            background-attachment: fixed; color: #ffffff; padding-bottom: 215px; user-select: none; min-height: 100vh;
         }
         #login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 25px; }
         #login-screen h1 { font-size: 2.6rem; margin-bottom: 15px; color: #ffffff; text-shadow: 0 4px 15px rgba(225, 29, 72, 0.8); }
         #login-screen p { margin-bottom: 30px; color: #cbd5e1; font-size: 1.1rem; max-width: 400px; }
         .btn-spidey-login {
-            background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
-            color: white; border: 3px solid #ffffff; padding: 22px 42px;
-            font-size: 1.3rem; font-weight: 900; border-radius: 50px; cursor: pointer;
-            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.6);
-            text-transform: uppercase; letter-spacing: 1px;
+            background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%); color: white; border: 3px solid #ffffff; padding: 22px 42px;
+            font-size: 1.3rem; font-weight: 900; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 25px rgba(225, 29, 72, 0.6); text-transform: uppercase;
         }
         .btn-spidey-login:active { transform: scale(0.95); }
         #app-screen { display: none; padding: 15px; }
         .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; min-height: 48px; }
         #back-btn {
-            display: none;
-            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-            color: white; border: 2px solid #ffffff; padding: 12px 20px;
-            border-radius: 20px; font-size: 1.1rem; font-weight: 900; cursor: pointer;
-            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.5);
+            display: none; background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); color: white; border: 2px solid #ffffff;
+            padding: 12px 20px; border-radius: 20px; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.5);
         }
-        #back-btn:active { transform: scale(0.94); }
-        #playlist-header-name {
-            font-size: 1.35rem; font-weight: 900; color: #ffffff; flex: 1; text-align: center;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-        }
-        #logout-btn {
-            background: rgba(15, 23, 42, 0.8); color: #94a3b8; border: 2px solid #334155;
-            padding: 10px 14px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer;
-        }
+        #playlist-header-name { font-size: 1.35rem; font-weight: 900; color: #ffffff; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #logout-btn { background: rgba(15, 23, 42, 0.8); color: #94a3b8; border: 2px solid #334155; padding: 10px 14px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
-        .card {
-            background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%);
-            border-radius: 26px; overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            transition: transform 0.12s, border-color 0.2s; cursor: pointer;
-            border: 4px solid #2563eb;
-        }
+        .card { background: linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%); border-radius: 26px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); cursor: pointer; border: 4px solid #2563eb; }
         .card:active { transform: scale(0.93); }
         .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; background: #1e293b; }
-        .card-title {
-            padding: 14px 10px; font-weight: 800; font-size: 1.15rem; color: #ffffff;
-            text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-        }
+        .card-title { padding: 14px 10px; font-weight: 800; font-size: 1.15rem; color: #ffffff; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .track-list { display: flex; flex-direction: column; gap: 12px; }
-        .track-item {
-            display: flex; align-items: center; gap: 14px;
-            background: linear-gradient(90deg, #1e3a8a 0%, #0f172a 100%);
-            border: 3px solid #2563eb; border-radius: 20px; padding: 10px 14px;
-            cursor: pointer; transition: transform 0.1s;
-        }
-        .track-item:active { transform: scale(0.97); }
-        .track-item.playing {
-            border-color: #e11d48;
-            background: linear-gradient(90deg, #be123c 0%, #881337 100%);
-            box-shadow: 0 0 18px rgba(225, 29, 72, 0.7);
-        }
+        .track-item { display: flex; align-items: center; gap: 14px; background: linear-gradient(90deg, #1e3a8a 0%, #0f172a 100%); border: 3px solid #2563eb; border-radius: 20px; padding: 10px 14px; cursor: pointer; }
+        .track-item.playing { border-color: #e11d48; background: linear-gradient(90deg, #be123c 0%, #881337 100%); box-shadow: 0 0 18px rgba(225, 29, 72, 0.7); }
         .track-item img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; background: #1e293b; flex-shrink: 0; }
         .track-item-title { font-size: 1.1rem; font-weight: 800; color: #ffffff; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
         #player-bar {
-            display: none; position: fixed; bottom: 0; left: 0; right: 0;
-            background: linear-gradient(180deg, #0f172a 0%, #060d18 100%);
-            border-top: 4px solid #e11d48;
-            padding: 14px 20px 20px 20px;
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.8);
-            border-top-left-radius: 32px; border-top-right-radius: 32px;
-            flex-direction: column; gap: 10px; z-index: 100;
+            display: none; position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, #0f172a 0%, #060d18 100%);
+            border-top: 4px solid #e11d48; padding: 14px 20px 20px 20px; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.8);
+            border-top-left-radius: 32px; border-top-right-radius: 32px; flex-direction: column; gap: 10px; z-index: 100;
         }
         #track-info { display: flex; align-items: center; gap: 12px; justify-content: center; }
         #current-img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 2px solid #3b82f6; background: #1e293b; }
         #current-title { font-size: 1.1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72vw; color: #ffffff; }
-        
-        /* Barre d'avancement tactile */
         .progress-container { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 450px; margin: 0 auto; }
         .time-label { font-size: 0.8rem; font-weight: bold; color: #94a3b8; min-width: 36px; text-align: center; }
-        #progress-bar {
-            -webkit-appearance: none; appearance: none; flex: 1; height: 12px;
-            background: #1e293b; border-radius: 10px; outline: none; border: 1px solid #3b82f6; cursor: pointer;
-        }
-        #progress-bar::-webkit-slider-thumb {
-            -webkit-appearance: none; appearance: none; width: 24px; height: 24px;
-            border-radius: 50%; background: #e11d48; border: 3px solid #ffffff; cursor: pointer;
-            box-shadow: 0 0 10px rgba(225, 29, 72, 0.9);
-        }
-
+        #progress-bar { -webkit-appearance: none; appearance: none; flex: 1; height: 12px; background: #1e293b; border-radius: 10px; outline: none; border: 1px solid #3b82f6; cursor: pointer; }
+        #progress-bar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #e11d48; border: 3px solid #ffffff; cursor: pointer; }
         .controls { display: flex; align-items: center; justify-content: space-around; width: 100%; max-width: 420px; margin: 0 auto; }
-        .ctrl-btn {
-            border-radius: 50%; color: white; font-size: 1.8rem;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-        }
-        .ctrl-btn:active { transform: scale(0.9); }
-        #prev-btn, #next-btn {
-            width: 64px; height: 64px;
-            background: radial-gradient(circle at 30% 30%, #2563eb, #1e3a8a);
-            border: 3px solid #60a5fa;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
-        }
-        #play-pause-btn {
-            width: 80px; height: 80px;
-            background: radial-gradient(circle at 30% 30%, #f43f5e, #be123c);
-            border: 4px solid #ffffff;
-            font-size: 2.2rem;
-            box-shadow: 0 0 25px rgba(225, 29, 72, 0.75);
-        }
-        #status-msg { text-align: center; color: #fda4af; font-weight: bold; margin-bottom: 10px; font-size: 0.95rem; padding: 0 10px; }
+        .ctrl-btn { border-radius: 50%; color: white; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        #prev-btn, #next-btn { width: 64px; height: 64px; background: radial-gradient(circle at 30% 30%, #2563eb, #1e3a8a); border: 3px solid #60a5fa; }
+        #play-pause-btn { width: 80px; height: 80px; background: radial-gradient(circle at 30% 30%, #f43f5e, #be123c); border: 4px solid #ffffff; font-size: 2.2rem; }
+        #status-msg { text-align: center; color: #fda4af; font-weight: bold; margin-bottom: 10px; font-size: 0.95rem; }
         #debug-uri { margin-top: 20px; font-size: 0.75rem; color: #94a3b8; word-break: break-all; max-width: 90vw; }
     </style>
 </head>
@@ -173,6 +106,7 @@
 
         let accessToken = null, deviceId = null, player = null, isPlaying = false;
         let currentDurationMs = 0, currentPositionMs = 0, isSeeking = false, currentPlayingUri = '';
+
         window.onSpotifyWebPlaybackSDKReady = () => { if (accessToken) initWebPlayer(); };
         const sdkScript = document.createElement('script');
         sdkScript.src = P + 'sdk.scdn' + '.co/spotify-player.js';
@@ -304,11 +238,8 @@
         async function seekTrack(positionMs) {
             const pos = parseInt(positionMs, 10);
             currentPositionMs = pos;
-            if (player && deviceId) {
-                await player.seek(pos);
-            } else {
-                await spotifyFetch(`/me/player/seek?position_ms=${pos}`, { method: 'PUT' });
-            }
+            if (player && deviceId) { await player.seek(pos); }
+            else { await spotifyFetch(`/me/player/seek?position_ms=${pos}`, { method: 'PUT' }); }
             isSeeking = false;
         }
         async function showPlaylistsView() {
@@ -343,3 +274,55 @@
             data.items.forEach(item => {
                 const track = item.track;
                 if (!track || !track.uri) return;
+                const row = document.createElement('div');
+                row.className = 'track-item' + (track.uri === currentPlayingUri ? ' playing' : '');
+                row.dataset.uri = track.uri;
+                const imgUrl = (track.album && track.album.images && track.album.images.length > 0) ? track.album.images[0].url : '';
+                row.innerHTML = `<img src="${imgUrl}" alt=""><div class="track-item-title">${track.name}</div>`;
+                row.onclick = () => playTrackInPlaylist(playlistUri, track.uri, track.name, imgUrl, track.duration_ms);
+                list.appendChild(row);
+            });
+        }
+        function highlightCurrentTrack() {
+            document.querySelectorAll('.track-item').forEach(el => {
+                el.classList.toggle('playing', el.dataset.uri === currentPlayingUri);
+            });
+        }
+        async function playTrackInPlaylist(playlistUri, trackUri, trackName, imgUrl, durationMs) {
+            if (player && player.activateElement) await player.activateElement();
+            currentPlayingUri = trackUri;
+            currentDurationMs = durationMs || 0;
+            currentPositionMs = 0;
+            updateProgressBarUI();
+            highlightCurrentTrack();
+            document.getElementById('current-title').textContent = trackName;
+            if (imgUrl) document.getElementById('current-img').src = imgUrl;
+            document.getElementById('player-bar').style.display = 'flex';
+            const bodyData = JSON.stringify({ context_uri: playlistUri, offset: { uri: trackUri } });
+            let endpoint = deviceId ? `/me/player/play?device_id=${deviceId}` : '/me/player/play';
+            let res = await spotifyFetch(endpoint, { method: 'PUT', body: bodyData });
+            if (res.status === 404) {
+                const devRes = await spotifyFetch('/me/player/devices');
+                const devData = await devRes.json();
+                if (devData.devices && devData.devices.length > 0) {
+                    await spotifyFetch(`/me/player/play?device_id=${devData.devices[0].id}`, { method: 'PUT', body: bodyData });
+                    isPlaying = true; document.getElementById('play-pause-btn').textContent = '⏸️'; showError("");
+                } else { showError("Ouvrez l'appli Spotify 2 secondes sur le téléphone, puis réessayez."); }
+            } else { isPlaying = true; document.getElementById('play-pause-btn').textContent = '⏸️'; showError(""); }
+        }
+        async function togglePlay() {
+            if (player && deviceId) { await player.togglePlay(); }
+            else { await spotifyFetch(isPlaying ? '/me/player/pause' : '/me/player/play', { method: 'PUT' }); isPlaying = !isPlaying; document.getElementById('play-pause-btn').textContent = isPlaying ? '⏸️' : '▶️'; }
+        }
+        async function skipTrack(direction) {
+            if (player && deviceId) { direction === 'next' ? await player.nextTrack() : await player.previousTrack(); }
+            else { await spotifyFetch(`/me/player/${direction}`, { method: 'POST' }); }
+        }
+        function parentLogout() {
+            if (confirm("Espace Parent : déconnecter le compte Spotify ?")) { localStorage.clear(); location.reload(); }
+        }
+        function showError(msg) { document.getElementById('status-msg').textContent = msg; }
+        handleAuth();
+    </script>
+</body>
+</html>
