@@ -10,11 +10,15 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body {
             background-color: #0b192c;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.25) 0%, transparent 65%),
-                repeating-radial-gradient(circle at 50% 0%, transparent 0, transparent 38px, rgba(255, 255, 255, 0.07) 39px, rgba(255, 255, 255, 0.07) 40px),
-                repeating-conic-gradient(from 0deg at 50% 0%, transparent 0deg 14deg, rgba(255, 255, 255, 0.07) 14.5deg 15deg);
-            background-attachment: fixed; color: #ffffff; padding-bottom: 215px; user-select: none; min-height: 100vh;
+            background-image: linear-gradient(rgba(11, 25, 44, 0.45), rgba(11, 25, 44, 0.65)), url('fond.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            padding-bottom: 215px;
+            user-select: none;
+            min-height: 100vh;
         }
         #login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 25px; }
         #login-screen h1 { font-size: 2.6rem; margin-bottom: 15px; color: #ffffff; text-shadow: 0 4px 15px rgba(225, 29, 72, 0.8); }
