@@ -10,15 +10,22 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
         body {
             background-color: #0b192c;
-            background-image: linear-gradient(rgba(11, 25, 44, 0.45), rgba(11, 25, 44, 0.65)), url('fond.jpg');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
             color: #ffffff;
             padding-bottom: 215px;
             user-select: none;
             min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(rgba(11, 25, 44, 0.35), rgba(11, 25, 44, 0.55)), url('fond.jpg');
+            background-size: 100% 100%;
+            background-position: center top;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
         }
         #login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 25px; }
         #login-screen h1 { font-size: 2.6rem; margin-bottom: 15px; color: #ffffff; text-shadow: 0 4px 15px rgba(225, 29, 72, 0.8); }
