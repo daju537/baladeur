@@ -1,0 +1,15 @@
+{
+  "name": "Spidey Baladeur",
+  "short_name": "Spidey",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b192c",
+  "theme_color": "#0b192c",
+  "icons": [
+    {
+      "src": "fond.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
