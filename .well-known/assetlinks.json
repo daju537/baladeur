@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.baladeur_cyan.twa",
+        "sha256_cert_fingerprints": ["0F:2A:B1:7C:F2:07:1D:7F:6E:6F:FD:D0:16:37:1E:5A:83:55:D2:F8:5A:7C:03:EF:D0:34:A6:08:AB:0E:47:B3"]
+      }
+    }]
